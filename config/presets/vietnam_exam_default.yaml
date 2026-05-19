@@ -1,0 +1,94 @@
+name: vietnam_exam_default
+description: Default preset for Vietnamese exam PDFs with website header/footer and diagonal watermark.
+render_dpi: 220
+background_color: [255, 255, 255]
+export:
+  pdf: true
+  docx: true
+cleanup_zones:
+  - id: top_website_line
+    enabled: true
+    type: rectangle
+    coordinates: relative
+    x1: 0.15
+    y1: 0.00
+    x2: 0.85
+    y2: 0.03
+    fill: white
+
+  - id: bottom_website_line
+    enabled: true
+    type: rectangle
+    coordinates: relative
+    x1: 0.15
+    y1: 0.95
+    x2: 0.85
+    y2: 1.00
+    fill: white
+
+  - id: right_diagonal_watermark
+    enabled: true
+    type: color_mask
+    coordinates: relative
+    x1: 0.50
+    y1: 0.40
+    x2: 1.00
+    y2: 0.98
+    target_color: [230, 230, 230]
+    tolerance: 110
+    preserve_dark_text: true
+    fill: white
+
+  - id: left_course_branding
+    enabled: false
+    type: rectangle
+    pages:
+      - 1
+    coordinates: relative
+    x1: 0.10
+    y1: 0.04
+    x2: 0.50
+    y2: 0.095
+    fill: white
+
+  - id: right_margin_watermark
+    enabled: true
+    type: rectangle
+    coordinates: relative
+    x1: 0.92
+    y1: 0.08
+    x2: 1.00
+    y2: 1.00
+    fill: white
+
+  - id: center_nth_watermark
+    enabled: true
+    type: threshold
+    coordinates: relative
+    x1: 0.0
+    y1: 0.0
+    x2: 1.0
+    y2: 1.0
+    threshold: 220
+
+text_patterns:
+  enabled: false
+  remove_if_contains:
+    - "thanhvienkhoahoc"
+    - "THANHVIENKHOAHOC.NET"
+    - "ZALO"
+    - "KHÓA LUYỆN ĐỀ"
+    - "KHOÁ LUYỆN ĐỀ"
+    - "NGUYÊN TIÊN HÀ"
+    - "NGUYỄN TIẾN HÀ"
+    - "LỚP TOÁN 12 THẦY HÀ"
+    - "ĐĂNG KÍ HỌC DUY NHẤT TẠI"
+    - "ĐĂNG KÍ- HỌC DUY NHẤT TẠI"
+    - "ĐĂNG KÍ - HỌC DUY NHẤT TẠI"
+    - "Đăng Kí và Học Tại Website"
+    - "ĐĂNG KÍ HỌC DUY NHẤT TẠI"
+    - "THANHVIENKHOAHOC.NET"
+    - "ZALO: 0778355643"
+  remove_url_patterns: true
+  remove_phone_patterns: true
+  bbox_padding_px: 8
